@@ -1,0 +1,16 @@
+{
+  "name": "live-debate-fullstack-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Frontend + Gateway + Mock Backend for Live Debate demo",
+  "scripts": {
+    "install:all": "npm --prefix backend install && npm --prefix gateway install && npm --prefix frontend install",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:gateway": "npm --prefix gateway run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "start:backend": "npm --prefix backend start",
+    "start:gateway": "npm --prefix gateway start",
+    "start:frontend": "npm --prefix frontend start"
+  }
+}
+

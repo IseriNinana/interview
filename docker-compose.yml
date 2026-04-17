@@ -1,0 +1,35 @@
+services:
+  backend:
+    image: node:20-alpine
+    working_dir: /app
+    volumes:
+      - ./backend:/app
+    environment:
+      - PORT=8083
+      - CORS_ORIGIN=*
+    command: sh -lc "npm install && npm run start"
+    ports:
+      - "8083:8083"
+
+  gateway:
+    image: node:20-alpine
+    working_dir: /app
+    volumes:
+      - ./gateway:/app
+      # 网关 README 要求与主项目共享 admin/data/static；这里直接挂载前端的对应目录
+      - ./frontend/admin:/app/admin
+      - ./frontend/data:/app/data
+      - ./frontend/static:/app/static
+    environment:
+      - GATEWAY_PUBLIC_URL=http://121.89.91.35:8082
+      - GATEWAY_PORT=8082
+      - FRONTEND_PORT=8084
+      - BACKEND_SERVER_URL=http://backend:8083
+      - PRIORITIZE_BACKEND_SERVER=true
+    depends_on:
+      - backend
+    command: sh -lc "npm install && npm run start"
+    ports:
+      - "8082:8082"
+      - "8084:8084"
+
